@@ -557,11 +557,9 @@ Future plans (project owner, 2026-10-23: not before the first release):
 5. **Packaging**: PyInstaller chosen and configured (`paraparapy.spec`),
    platform icons created, multiprocessing support added, MediaPipe models
    download on first run. macOS build verified locally.
-   - **Multi-platform builds**: add Windows and Linux build jobs to the
-     GitHub Actions workflow (`build.yml`) so that every push to `main`
-     produces distributable packages for all three platforms. Consider
-     code signing and notarization for macOS, and Inno Setup or NSIS for
-     Windows installers.
+   - **Automated distribution builds**: deferred because standalone app
+     distribution is not an immediate release goal. Revisit CI build
+     automation and platform targets when preparing a distributable release.
    - **Clean machine testing**: test the packaged app on a machine without
      the development environment to catch missing dependencies or path issues.
    - **Demo songs distribution**: decide whether demo songs are bundled or

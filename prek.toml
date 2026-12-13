@@ -14,7 +14,7 @@ hooks = [
   { id = "ruff-check", name = "ruff check", entry = "uv run ruff check", language = "system", pass_filenames = false, stages = ["pre-commit", "pre-merge-commit"] },
   { id = "ruff-format", name = "ruff format", entry = "uv run ruff format --check", language = "system", pass_filenames = false, stages = ["pre-commit", "pre-merge-commit"] },
   { id = "pyrefly-check", name = "pyrefly check", entry = "uv run pyrefly check", language = "system", pass_filenames = false, stages = ["pre-commit", "pre-merge-commit"] },
-  { id = "pip-audit", name = "pip-audit", entry = "bash -c 'uv run pip-audit -r <(uv export --format requirements-txt --no-header --no-annotate --no-hashes) || uv run pip-audit'", language = "system", pass_filenames = false, stages = ["pre-commit", "pre-merge-commit"] },
+  { id = "pip-audit", name = "pip-audit", entry = "uv run pip-audit --local", language = "system", pass_filenames = false, stages = ["pre-commit", "pre-merge-commit"] },
   # Tests: run only on merge (pre-merge-commit), not on regular commits
   { id = "pytest", name = "pytest (affected tests)", entry = "uv run pytest -q --testmon", language = "system", pass_filenames = false, stages = ["pre-merge-commit"] },
 ]

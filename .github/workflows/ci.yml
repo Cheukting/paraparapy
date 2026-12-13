@@ -63,4 +63,4 @@ jobs:
       - name: Sync dependencies
         run: uv sync --all-extras --dev
       - name: Run pip-audit
-        run: uv run pip-audit -r <(uv export --format requirements-txt --no-headers --no-annotate --no-hashes) || uv run pip-audit
+        run: uv run pip-audit --local

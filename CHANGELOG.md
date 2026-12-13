@@ -24,11 +24,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   point so the spawned capture worker imports correctly in frozen PyInstaller
   apps. The runtime hook sets `spawn` as the start method; the worker is
   included as a hidden import and loaded by the capture process.
-- **Build automation**: GitHub Actions workflow (`.github/workflows/build.yml`)
-  that builds the macOS `.app` on every push to `main` and the
-  `startup-performance` staging branch, verifies the bundle structure, and
-  uploads it as an artifact. Multi-platform builds (Windows, Linux) are
-  planned for a future release.
 - **CI**: GitHub Actions workflow (`.github/workflows/ci.yml`) with jobs for running all tests, ruff lint and format checks, pyrefly type checking, and dependency audit with `pip-audit`.
 - **Git hooks**: Added `prek.toml` for [prek](https://github.com/j178/prek) to run the same checks locally before commits (tests, ruff, pyrefly, pip-audit).
 - **Tooling config**: Added ruff and pyrefly configuration in `pyproject.toml` and dev dependencies for ruff, pyrefly, prek, and pip-audit.
@@ -77,12 +72,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `uv export --no-headers` flag, so the export always failed and the hook fell
   back to auditing the venv. It now uses `--no-header`, and `certifi` was
   upgraded to 2026.10.23 to clear PYSEC-2026-4320.
+- **Dependency audit**: upgraded the dev-only transitive `filelock` dependency
+  to 4.5.3 to clear reported advisories. CI and local hooks now use
+  `pip-audit --local` against the synced environment, avoiding temporary-venv
+  setup failures.
 - `tests/test_game_overlay.py::test_debug_view_main_loop_runs_headless_with_fake_worker`
   was flaky: it stopped the debug loop after 40 display frames, but the
   spawned fake worker sometimes needed longer than 40 frames at 60 fps
   (~0.7 s) to report READY, so the log had no camera details. `max_frames`
   now counts frames after READY (with a five-times start-up grace so a
   broken worker cannot hang an automated run).
+
+### Removed
+- **Automated packaging workflow**: Removed the GitHub Actions macOS build
+  workflow because standalone app distribution is not an immediate release
+  goal. Local PyInstaller builds remain available.
 
 ## [0.1.0] - 2026-10-23
 
