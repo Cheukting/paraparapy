@@ -29,6 +29,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Tooling config**: Added ruff and pyrefly configuration in `pyproject.toml` and dev dependencies for ruff, pyrefly, prek, and pip-audit.
 
 ### Changed
+- **CI staging branch**: Push checks now run on `staging`, the renamed
+  `startup-performance` branch.
 - **macOS startup**: PyInstaller now creates a one-folder `.app` bundle
   instead of embedding the full application in one executable, avoiding
   repeated extraction at launch. The runtime hook no longer pre-imports the
